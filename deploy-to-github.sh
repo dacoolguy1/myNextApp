@@ -1,0 +1,103 @@
+#!/bin/bash
+
+# Deployment Script for Next.js Polling App
+# This script helps you push your app to GitHub and deploy to Vercel
+
+echo "🚀 Next.js Polling App Deployment Script"
+echo "======================================="
+echo ""
+
+# Check if we're in the right directory
+if [ ! -f "package.json" ]; then
+    echo "❌ Error: Please run this script from the my-app directory"
+    echo "   Run: cd my-app && chmod +x deploy-to-github.sh && ./deploy-to-github.sh"
+    exit 1
+fi
+
+echo "📦 Current project structure:"
+echo "   - $(wc -l < package.json) lines in package.json"
+echo "   - $(find components -name "*.tsx" | wc -l) React components"
+echo "   - $(find app -name "*.tsx" | wc -l) Next.js pages"
+echo ""
+
+# Check if git is initialized
+if [ ! -d ".git" ]; then
+    echo "🔧 Initializing git repository..."
+    git init
+    git add .
+    git commit -m "Initial commit: Next.js polling app with authentication and poll management"
+    echo "✅ Git repository initialized and files committed"
+else
+    echo "✅ Git repository already exists"
+fi
+
+echo ""
+echo "🌟 Your Next.js Polling App is ready for deployment!"
+echo ""
+echo "📋 DEPLOYMENT INSTRUCTIONS:"
+echo "=========================="
+echo ""
+echo "1. Create a GitHub repository:"
+echo "   - Go to https://github.com/new"
+echo "   - Create a new repository (public or private)"
+echo "   - Copy the repository URL"
+echo ""
+echo "2. Connect your local repository to GitHub:"
+echo "   Replace YOUR_REPO_URL with your actual GitHub repository URL"
+echo ""
+echo "   git branch -M main"
+echo "   git remote add origin YOUR_REPO_URL"
+echo "   git push -u origin main"
+echo ""
+echo "   Example:"
+echo "   git remote add origin https://github.com/yourusername/polling-app.git"
+echo ""
+echo "3. Deploy to Vercel:"
+echo "   - Go to https://vercel.com/new"
+echo "   - Import your GitHub repository"
+echo "   - Vercel will auto-detect Next.js settings"
+echo "   - Click Deploy!"
+echo ""
+echo "🔧 WHAT'S INCLUDED IN THIS APP:"
+echo "=============================="
+echo "✅ Next.js 15 with App Router"
+echo "✅ TypeScript for type safety"
+echo "✅ Tailwind CSS for styling"
+echo "✅ Authentication forms (login/register)"
+echo "✅ Poll creation and management"
+echo "✅ Dashboard with analytics"
+echo "✅ Responsive design"
+echo "✅ Custom UI components (Shadcn-style)"
+echo "✅ React 19 compatible"
+echo ""
+echo "🎯 DEMO FEATURES:"
+echo "================"
+echo "• Visit /login - Try any email/password"
+echo "• Visit /register - Create mock account"
+echo "• Visit /dashboard - See poll analytics"
+echo "• Visit /create-poll - Build interactive polls"
+echo ""
+echo "🔗 QUICK COMMANDS:"
+echo "=================="
+echo ""
+echo "To run locally:"
+echo "  npm run dev"
+echo ""
+echo "To build for production:"
+echo "  npm run build"
+echo ""
+echo "To add your GitHub remote (replace with your URL):"
+echo "  git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git"
+echo ""
+echo "To push to GitHub:"
+echo "  git push -u origin main"
+echo ""
+echo "📞 SUPPORT:"
+echo "==========="
+echo "If you encounter issues:"
+echo "1. Ensure Node.js 18+ is installed"
+echo "2. Run 'npm install' to install dependencies"
+echo "3. Check that all files are committed: 'git status'"
+echo "4. Verify your GitHub repository URL is correct"
+echo ""
+echo "🎉 Happy coding! Your polling app is ready to go live!"
